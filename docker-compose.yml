@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: social-dx-backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SOCIAL_DX_ENVIRONMENT: production
+      SOCIAL_DX_LOG_LEVEL: INFO
+      SOCIAL_DX_CORS_ORIGIN_REGEX: "^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?$"
+    volumes:
+      - socialdx_downloads:/app/downloads
+      - socialdx_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  socialdx_downloads:
+  socialdx_data:
